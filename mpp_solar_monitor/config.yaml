@@ -1,0 +1,44 @@
+name: "MPP Solar Monitor"
+version: "1.0.2"
+slug: "mpp_solar_monitor"
+description: "Monitor and publish MPP Solar inverter data to Home Assistant via MQTT with automatic device discovery"
+url: "https://github.com/9991119990/mpp-solar-addon-fixed"
+startup: system
+boot: auto
+init: false
+arch:
+  - amd64
+  - aarch64
+  - armv7
+  - armhf
+map:
+  - /dev:/dev:rw
+devices:
+  - /dev/hidraw0:/dev/hidraw0:rw
+  - /dev/hidraw1:/dev/hidraw1:rw
+  - /dev/ttyUSB0:/dev/ttyUSB0:rw
+  - /dev/ttyUSB1:/dev/ttyUSB1:rw
+privileged:
+  - SYS_RAWIO
+host_network: true
+advanced: true
+options:
+  device_path: "/dev/hidraw0"
+  protocol: "PI16"
+  mqtt_host: "core-mosquitto"
+  mqtt_port: 1883
+  mqtt_user: ""
+  mqtt_password: ""
+  scan_interval: 30
+  device_name: "MPP Solar Inverter"
+  debug: false
+schema:
+  device_path: "str"
+  protocol: "list(PI16|PI30|PI18)?"
+  mqtt_host: "str"
+  mqtt_port: "port"
+  mqtt_user: "str?"
+  mqtt_password: "password?"
+  scan_interval: "int(10,300)?"
+  device_name: "str?"
+  debug: "bool?"
