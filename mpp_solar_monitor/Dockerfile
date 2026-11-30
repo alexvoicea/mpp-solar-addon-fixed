@@ -21,7 +21,7 @@ RUN apk add --no-cache \
 RUN pip3 install --no-cache-dir \
     pyserial \
     paho-mqtt \
-    mpp-solar \
+    mppsolar \
     pyusb \
     hidapi
 
